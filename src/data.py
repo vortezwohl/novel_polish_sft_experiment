@@ -4,14 +4,12 @@ from datasets import Dataset
 
 from src.model import tokenizer
 
-# max_len = 4096
-MAX_BATCH_SIZE = 128
-MIN_BATCH_SIZE = 16
-GRADIENT_ACCUMULATION_STEPS = 8
+TRAIN_SIZE = 3
+MAX_LEN = 8192
 
 full_dataset = pd.read_csv('../data/train_dataset_stage_0_1761899214.41942_size8430.csv').to_dict(orient='records')[:600]
-raw_train_set = full_dataset[:500]
-raw_test_set = full_dataset[500:]
+raw_train_set = full_dataset[:TRAIN_SIZE]
+raw_test_set = full_dataset[TRAIN_SIZE:]
 
 
 def format_prompt(origin: str, translation: str) -> str:
@@ -50,30 +48,30 @@ print('Test size: ', len(eval_inputs))
 
 tokenized_train_inputs = tokenizer(
     train_inputs,
-    padding='longest',
-    # max_length=max_len,
+    padding='max_length',
     truncation=True,
+    max_length=MAX_LEN,
     return_tensors="pt"
 )
 tokenized_train_labels = tokenizer(
     train_labels,
-    padding='longest',
-    # max_length=max_len,
+    padding='max_length',
     truncation=True,
+    max_length=MAX_LEN,
     return_tensors="pt"
 )
 tokenized_eval_inputs = tokenizer(
     eval_inputs,
-    padding='longest',
-    # max_length=max_len,
+    padding='max_length',
     truncation=True,
+    max_length=MAX_LEN,
     return_tensors="pt"
 )
 tokenized_eval_labels = tokenizer(
     eval_labels,
-    padding='longest',
-    # max_length=max_len,
+    padding='max_length',
     truncation=True,
+    max_length=MAX_LEN,
     return_tensors="pt"
 )
 

@@ -2,6 +2,7 @@ from transformers import Trainer, TrainingArguments, DataCollatorWithPadding
 from src.model import tokenizer, lora_model
 from src.data import train_dataset, eval_dataset
 
+SFT_MODEL = 'Demo'
 TRAIN_EPOCHS = 16
 TRAIN_BATCH_SIZE = 4
 EVAL_BATCH_SIZE = 4
@@ -35,3 +36,5 @@ trainer = Trainer(
     tokenizer=tokenizer,
     data_collator=data_collator
 ).train()
+
+lora_model.save_pretrained(f'./checkpoint/{SFT_MODEL}')
